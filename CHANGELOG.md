@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.39.0
+
+### Minor Changes
+
+- [#246](https://github.com/opf/openproject-octicons/pull/246) [`0a440e34`](https://github.com/opf/openproject-octicons/commit/0a440e34180709a5b67bb2132bf95820dba38d13) Thanks [@HDinger](https://github.com/HDinger)! - Add op-stopwatch-pause and op-device-camera-outline icons
+
 ## 19.38.0
 
 ### Minor Changes
