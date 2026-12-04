@@ -228,13 +228,13 @@ describe('ARIA attributes', () => {
     expect(iconElement.getAttribute('id')).toEqual('my-icon-id');
   });
 
-  it('should set aria-hidden to false when aria-label is set', () => {
+  it('should omit aria-hidden when aria-label is set', () => {
     fixture.componentRef.setInput('aria-label', 'Add item');
     fixture.detectChanges();
 
     const iconElement:HTMLElement = fixture.nativeElement;
 
-    expect(iconElement.getAttribute('aria-hidden')).toEqual('false');
+    expect(iconElement.getAttribute('aria-hidden')).toBeNull();
   });
 
   it('should set aria-hidden to true when neither aria-label nor aria-labelledby is set', () => {
@@ -245,13 +245,13 @@ describe('ARIA attributes', () => {
     expect(iconElement.getAttribute('aria-hidden')).toEqual('true');
   });
 
-  it('should set aria-hidden to false when aria-labelledby is set', () => {
+  it('should omit aria-hidden when aria-labelledby is set', () => {
     fixture.componentRef.setInput('aria-labelledby', 'my-label-id');
     fixture.detectChanges();
 
     const iconElement:HTMLElement = fixture.nativeElement;
 
-    expect(iconElement.getAttribute('aria-hidden')).toEqual('false');
+    expect(iconElement.getAttribute('aria-hidden')).toBeNull();
   });
 
   it('should prefer aria-labelledby over aria-label when both are provided', () => {
@@ -263,7 +263,7 @@ describe('ARIA attributes', () => {
 
     expect(iconElement.getAttribute('aria-labelledby')).toEqual('my-label-id');
     expect(iconElement.getAttribute('aria-label')).toBeNull();
-    expect(iconElement.getAttribute('aria-hidden')).toEqual('false');
+    expect(iconElement.getAttribute('aria-hidden')).toBeNull();
   });
 
   it('should not render aria-label or aria-labelledby when aria-hidden is true', () => {
@@ -374,7 +374,7 @@ describe('role attribute', () => {
     const iconElement:HTMLElement = fixture.nativeElement;
 
     expect(iconElement.getAttribute('role')).toEqual('img');
-    expect(iconElement.getAttribute('aria-hidden')).toEqual('false');
+    expect(iconElement.getAttribute('aria-hidden')).toBeNull();
   });
 
   it('should render role="img" when aria-labelledby is set', () => {
@@ -384,7 +384,7 @@ describe('role attribute', () => {
     const iconElement:HTMLElement = fixture.nativeElement;
 
     expect(iconElement.getAttribute('role')).toEqual('img');
-    expect(iconElement.getAttribute('aria-hidden')).toEqual('false');
+    expect(iconElement.getAttribute('aria-hidden')).toBeNull();
   });
 
   it('should not render role="img" when aria-hidden is true', () => {
@@ -405,13 +405,13 @@ describe('role attribute', () => {
     expect(iconElement.getAttribute('role')).toBeNull();
     expect(iconElement.getAttribute('aria-hidden')).toEqual('true');
 
-    // Test 2: Add aria-label - should have role="img", aria-hidden="false"
+    // Test 2: Add aria-label - should have role="img", no aria-hidden
     fixture.componentRef.setInput('aria-label', 'Add item');
     fixture.detectChanges();
     iconElement = fixture.nativeElement;
 
     expect(iconElement.getAttribute('role')).toEqual('img');
-    expect(iconElement.getAttribute('aria-hidden')).toEqual('false');
+    expect(iconElement.getAttribute('aria-hidden')).toBeNull();
 
     // Test 3: Remove aria-label - should have aria-hidden, no role
     fixture.componentRef.setInput('aria-label', undefined);

@@ -41,9 +41,11 @@ export class OpOcticonComponentBase {
   });
 
   /**
-   * aria-hidden is true when neither aria-label nor aria-labelledby is provided
+   * aria-hidden="true" when neither aria-label nor aria-labelledby is provided.
+   * Labelled icons omit the attribute, matching Primer View Components and
+   * octicons-react.
    */
-  readonly ariaHidden = computed(() => !this.ariaLabel() && !this.ariaLabelledby());
+  readonly ariaHidden = computed(() => (this.ariaLabel() || this.ariaLabelledby()) ? null : true);
 
   /**
    * aria-labelledby takes precedence over aria-label when both are provided.

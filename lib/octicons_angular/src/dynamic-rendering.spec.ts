@@ -78,7 +78,7 @@ describe('rendering icon components dynamically', () => {
 
     expect(svg().getAttribute('role')).toBe('img');
     expect(svg().getAttribute('aria-label')).toBe('Add');
-    expect(svg().getAttribute('aria-hidden')).toBe('false');
+    expect(svg().getAttribute('aria-hidden')).toBeNull();
   });
 });
 
