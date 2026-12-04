@@ -9,6 +9,7 @@ import {
   opBcfIconData,
   logIconData,
 
+  sizeMap,
   toDOMString,
 } from './public-api';
 
@@ -124,6 +125,16 @@ describe('host classes', () => {
     expect(svg?.classList).toContain('octicon');
     expect(svg?.classList).toContain('octicon-plus');
     expect(svg?.classList).toContain('foo');
+  });
+});
+
+describe('sizeMap', () => {
+  it('can be copied and adjusted by consumers', () => {
+    const custom = { ...sizeMap };
+    custom.small = 20;
+
+    expect(custom.small).toBe(20);
+    expect(sizeMap.small).toBe(16);
   });
 });
 
