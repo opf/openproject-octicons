@@ -1,5 +1,3 @@
-export type SVGSize = 'xsmall'|'small'|'medium'|'large';
-
 export type SVGData = Record<string, {
    width:number,
    paths:string[],
@@ -11,6 +9,8 @@ export const sizeMap = {
   medium: 32,
   large: 64
 };
+
+export type SVGSize = keyof typeof sizeMap;
 
 export function closestNaturalHeight(naturalHeights:string[], height:number) {
   return naturalHeights
