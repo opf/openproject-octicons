@@ -9,7 +9,6 @@ import {
   logIconData,
 
   toDOMString,
-  SVGData,
 } from './public-api';
 
 describe('Github native icon', () => {
@@ -95,7 +94,7 @@ describe('OpenProject extension icon', () => {
 
 describe('rendering without Angular', () => {
   it('should render the SVG', () => {
-    const rendered = toDOMString(logIconData as SVGData);
+    const rendered = toDOMString(logIconData);
 
     expect(rendered).toContain('<svg');
     expect(rendered).toContain(`<path d="${logIconData[24].paths[0]}"></path>`);
@@ -103,7 +102,7 @@ describe('rendering without Angular', () => {
   });
 
   it('should render the small SVG', () => {
-    const rendered = toDOMString(logIconData as SVGData, 'small');
+    const rendered = toDOMString(logIconData, 'small');
 
     expect(rendered).toContain('<svg');
     expect(rendered).toContain(`<path d="${logIconData[16].paths[0]}"></path>`);
@@ -111,7 +110,7 @@ describe('rendering without Angular', () => {
   });
 
   it('should render the SVG attributes', () => {
-    const rendered = toDOMString(logIconData as SVGData, 'medium', { extra: '1' });
+    const rendered = toDOMString(logIconData, 'medium', { extra: '1' });
 
     expect(rendered).toContain('<svg');
     expect(rendered).toContain('extra="1"');
