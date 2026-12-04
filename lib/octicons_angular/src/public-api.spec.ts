@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   PlusIconComponent,
@@ -49,6 +50,13 @@ describe('Github native icon', () => {
     expect(iconElement.children[1].getAttribute('d')).toBeTruthy();
   });
 
+  it('has the Primer octicon classes', () => {
+    const iconElement:HTMLElement = fixture.nativeElement;
+
+    expect(iconElement.classList).toContain('octicon');
+    expect(iconElement.classList).toContain('octicon-plus');
+  });
+
   it('should export the SVG data', () => {
     expect(plusIconData).toBeDefined();
     expect(plusIconData['24']).toBeDefined();
@@ -85,10 +93,37 @@ describe('OpenProject extension icon', () => {
     expect(iconElement.children[2].getAttribute('d')).toBeTruthy();
   });
 
+  it('OpBcfIconComponent has the Primer octicon classes', () => {
+    const iconElement:HTMLElement = fixture.nativeElement;
+
+    expect(iconElement.classList).toContain('octicon');
+    expect(iconElement.classList).toContain('octicon-op-bcf');
+  });
+
   it('OpBcfIconComponent should export the SVG data', () => {
     expect(opBcfIconData).toBeDefined();
     expect(opBcfIconData['16']).toBeDefined();
     expect(opBcfIconData['16'].paths.length).toEqual(3);
+  });
+});
+
+@Component({
+  template: '<svg plus-icon class="foo"></svg>',
+  imports: [PlusIconComponent],
+})
+class ClassHostComponent {}
+
+describe('host classes', () => {
+  it('keeps consumer classes alongside the octicon classes', async () => {
+    await TestBed.configureTestingModule({imports: [ClassHostComponent]}).compileComponents();
+    const fixture = TestBed.createComponent(ClassHostComponent);
+    fixture.detectChanges();
+
+    const svg = (fixture.nativeElement as HTMLElement).querySelector('svg');
+
+    expect(svg?.classList).toContain('octicon');
+    expect(svg?.classList).toContain('octicon-plus');
+    expect(svg?.classList).toContain('foo');
   });
 });
 
