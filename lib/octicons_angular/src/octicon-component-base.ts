@@ -1,4 +1,4 @@
-import { computed, Directive, input, inject } from '@angular/core';
+import { computed, Directive, input, inject, Type } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { closestNaturalHeight, SVGData, SVGSize, sizeMap } from './helpers';
 
@@ -19,11 +19,13 @@ import { closestNaturalHeight, SVGData, SVGSize, sizeMap } from './helpers';
 export class OpOcticonComponentBase {
   protected sanitizer = inject(DomSanitizer);
 
-  readonly size = input<SVGSize>('medium');
-  readonly verticalAlign = input('text-bottom');
+  // Fallback transforms restore the defaults when a dynamic renderer such as
+  // NgComponentOutlet unsets an input by passing undefined.
+  readonly size = input<SVGSize, SVGSize|undefined>('medium', { transform: (value) => value ?? 'medium' });
+  readonly verticalAlign = input<string, string|undefined>('text-bottom', { transform: (value) => value ?? 'text-bottom' });
   readonly title = input<string>();
   readonly tabIndex = input<number>();
-  readonly fill = input('currentColor');
+  readonly fill = input<string, string|undefined>('currentColor', { transform: (value) => value ?? 'currentColor' });
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
@@ -39,9 +41,11 @@ export class OpOcticonComponentBase {
   });
 
   /**
-   * aria-hidden is true when neither aria-label nor aria-labelledby is provided
+   * aria-hidden="true" when neither aria-label nor aria-labelledby is provided.
+   * Labelled icons omit the attribute, matching Primer View Components and
+   * octicons-react.
    */
-  readonly ariaHidden = computed(() => !this.ariaLabel() && !this.ariaLabelledby());
+  readonly ariaHidden = computed(() => (this.ariaLabel() || this.ariaLabelledby()) ? null : true);
 
   /**
    * aria-labelledby takes precedence over aria-label when both are provided.
@@ -97,3 +101,9 @@ export class OpOcticonComponentBase {
 
   protected SVGData:SVGData = {};
 }
+
+/**
+ * Any generated icon component, e.g. `PlusIconComponent`. Use it to pass
+ * an icon chosen at runtime to `NgComponentOutlet` or `createComponent`.
+ */
+export type OcticonComponentType = Type<OpOcticonComponentBase>;
