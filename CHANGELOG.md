@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.40.0
+
+### Minor Changes
+
+- [#253](https://github.com/opf/openproject-octicons/pull/253) [`398a3b4e`](https://github.com/opf/openproject-octicons/commit/398a3b4e7fad8a44c200690dd32e10317f68491e) Thanks [@myabc](https://github.com/myabc)! - Angular: add `octicon-{name}` classes to icon components, export `OcticonComponentType` for rendering icons dynamically, and omit `aria-hidden` on labelled icons to match Primer View Components
+
 ## 19.39.2
 
 ### Patch Changes
