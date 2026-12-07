@@ -35,7 +35,7 @@
     "@types/babel__generator": "^7.27.0",
     "@types/fs-extra": "^11.0.4",
     "@vitest/eslint-plugin": "^1.5.2",
-    "angular-eslint": "22.1.0",
+    "angular-eslint": "22.8.0",
     "eslint": "^10.15.0",
     "fs-extra": "^11.3.2",
     "globals": "^17.15.0",
