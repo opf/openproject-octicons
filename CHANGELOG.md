@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.39.2
+
+### Patch Changes
+
+- [#254](https://github.com/opf/openproject-octicons/pull/254) [`6902d0ed`](https://github.com/opf/openproject-octicons/commit/6902d0ed8868dc74bd27ab4aeb2d75dc3295bcae) Thanks [@HDinger](https://github.com/HDinger)! - Fix release process
+
 ## 19.39.1
 
 ### Patch Changes
