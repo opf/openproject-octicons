@@ -27,5 +27,8 @@ updates:
           - '@angular*'
     ignore:
       - dependency-name: "@openproject/octicons"
+    labels:
+      - 'dependencies'
+      - 'skip changeset'
     cooldown:
       default-days: 7
