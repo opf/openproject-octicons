@@ -22,9 +22,7 @@ openproject-octicons/
 │   ├── octicons_angular/  # Angular component library
 │   ├── octicons_node/     # Node.js/JavaScript library
 │   ├── octicons_gem/      # Ruby gem
-│   ├── octicons_helper/   # Rails helper
-│   ├── octicons_react/    # React components (not currently published by OpenProject)
-│   └── octicons_styled/   # Styled components (not currently published by OpenProject)
+│   └── octicons_helper/   # Rails helper
 ├── script/                 # Build and utility scripts
 │   ├── build.js           # Main build script
 │   └── version            # Version management
