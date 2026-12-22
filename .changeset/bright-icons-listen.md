@@ -1,0 +1,5 @@
+---
+'@openproject/octicons': patch
+---
+
+Preserve an explicitly provided `aria-hidden` value on React icon components.
