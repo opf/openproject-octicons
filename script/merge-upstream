@@ -33,6 +33,14 @@ git reset --hard origin/main
 # generated files). Don't let set -e abort; leave the merge state to resolve.
 git merge bump/primer-upstream-ref --no-commit || true
 
+# The fork doesn't ship upstream's React, styled-components or Jekyll packages.
+# Upstream changes to them show up as modify/delete conflicts; drop them again.
+git rm -r -q --ignore-unmatch lib/octicons_react lib/octicons-react-symbols lib/octicons_styled lib/octicons_jekyll
+rm -rf lib/octicons_react lib/octicons-react-symbols lib/octicons_styled lib/octicons_jekyll
+# Changesets can't reference packages that don't exist in the fork.
+find .changeset/ -name "*.md" -exec "${SED_INPLACE[@]}" -E \
+  "/^['\"](@primer\/octicons-react|@primer\/octicons-react-symbols|@primer\/styled-octicons|jekyll-octicons)['\"]: /d" {} +
+
 # Rename the @primer/octicons package token in changesets, whatever quote style
 # the changeset uses ('@primer/octicons' or "@primer/octicons"). The trailing
 # ([^-]|$) keeps sibling packages (@primer/octicons-react, @primer/styled-octicons)

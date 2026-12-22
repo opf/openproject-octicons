@@ -95,6 +95,7 @@ root `yarn.lock` and `CHANGELOG.md` automatically (fork wins). For the rest:
 | `lib/octicons_angular/package.json` + `package-lock.json` | **npm** | Resolve `package.json`, then `cd lib/octicons_angular && npm install` to regenerate `package-lock.json` |
 | root / other `package.json` | **yarn** | Resolve `package.json`, then `yarn install` (root) to regenerate `yarn.lock` |
 | icon/component source, `.changeset/*.md` | — | Resolve normally; keep upstream's new icons |
+| `lib/octicons_react`, `lib/octicons-react-symbols`, `lib/octicons_styled`, `lib/octicons_jekyll` | — | Not shipped by the octicons fork. `script/merge-upstream` deletes them again and strips their package lines from changesets |
 
 In **octicons**, dependency conflicts are rare — npm is only used for
 `octicons_angular`. In **view_components**, also expect Ruby: resolve the
